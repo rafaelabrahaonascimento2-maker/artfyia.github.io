@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Imagens IA</title>
+</head>
+<body>
+  <h1>Gerador de Imagens com IA 🎨</h1>
+
+  <input type="text" id="prompt" placeholder="Descreva a imagem" style="width:300px;">
+  <button onclick="gerarImagem()">Gerar</button>
+
+  <br><br>
+  <div id="imagens"></div>
+
+  <script>
+    async function gerarImagem() {
+      const prompt = document.getElementById("prompt").value;
+      if(!prompt) return alert("Escreva algo primeiro!");
+
+      const imagensDiv = document.getElementById("imagens");
+      imagensDiv.innerHTML = "Gerando... ⏳";
+
+      try {
+        const resposta = await fetch(`https://api.craiyon.com/generate/${encodeURIComponent(prompt)}`);
+        const dados = await resposta.json();
+
+        // Limpa e mostra as imagens
+        imagensDiv.innerHTML = "";
+        dados.images.forEach(url => {
+          const img = document.createElement("img");
+          img.src = url;
+          img.width = 256;
+          img.style.margin = "5px";
+          imagensDiv.appendChild(img);
+        });
+      } catch (e) {
+        imagensDiv.innerHTML = "Erro ao gerar imagem: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
